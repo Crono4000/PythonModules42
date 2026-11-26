@@ -78,7 +78,7 @@ if __name__ == "__main__":
         except EOFError:
             write_error("\nFim da entrada!")
         except Exception as error:
-            print(f"{error}")
+            write_error(f"{error}")
 
         finally:
             if file is not None:
