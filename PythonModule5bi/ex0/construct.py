@@ -31,6 +31,6 @@ if __name__ == "__main__":
         print("SUCCESS: You are working in an isolated environment!")
         print("Safe to install reagents without affecting\nthe global system.")
         print("")
-        print("Reagent installation path:")importlib
+        print("Reagent installation path:")
         print("/path/to/lab_env/lib/python3.11/site-packages")
         print("")
