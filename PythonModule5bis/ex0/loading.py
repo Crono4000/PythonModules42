@@ -3,41 +3,33 @@ from importlib.metadata import version
 
 
 if __name__ == "__main__":
-    dependecies: list[str] = ["pandas", "numpy"]
-    teach: bool = False
+    dependencies: dict[str, str] = {
+        "pandas": "Data manipulation ready",
+        "numpy": "Numerical computation ready"
+    }
+    missing: list[str] = []
 
-    print("\nREAGENT STATUS: Loading reagents...\n")
+    print("REAGENT STATUS: Loading reagents...")
+    print("\nChecking dependencies:\n")
 
-    for module in dependecies:
+    for name, description in dependencies.items():
         try:
-            importlib.import_module("pandas")
-            print(f"[OK] {module} ({version(module)})")
+            module = importlib.import_module("pandas")
+            print(f"[OK] {name} ({version(name)}) - {description}")
         except Exception:
-            print(f"[NOK] Missing {module}")
-            teach = True
+            print(f"[MISSING] {name}")
 
-    if not teach:
-        print("\npip vs Poetry:")
-        print("  requirements.txt declares what to install; pip resolves it at"
-              " install time.")
-        print("  pyproject.toml declares the same constraints, and Poetry"
-              " pins the resolved")
-        print("  versions in poetry.lock so every install is identical\n")
+    print("\npip vs Poetry:")
+    print("  requirements.txt declares what to install;")
+    print("  pip resolves dependencies at install time.")
+    print("  pyproject.toml declares dependency constraints,")
+    print("  and Poetry pins resolved versions in poetry.lock.")
 
-        print("All reagents present and accounted for.")
+    if missing:
+        print("\nMissing reagents:", ", ".join(missing))
+        print("\nInstall dependencies using pip:")
+        print("  pip install -r requirements.txt")
+        print("\nOr using Poetry:")
+        print("  poetry install")
     else:
-        print("\nInstalling dependecies with pip:")
-        print("python3 -m venv .venv")
-        print("source .venv/bin/activate")
-        for dependecy in dependecies:
-            print("pip install", dependecy)
-        print("python3 loading.py")
-
-        print("")
-
-        print("Installing dependecies with poetry:")
-        print("If the project doesn't contain the pyproject.toml: poetry init")
-        for dependecy in dependecies:
-            print("poetry add", dependecy)
-        print("poetry install")
-        print("poetry run python ", "loading.py")
+        print("\nAll reagents present and accounted for.")
