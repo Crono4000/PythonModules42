@@ -1,5 +1,6 @@
 
 import sys
+import site
 
 
 if __name__ == "__main__":
@@ -31,6 +32,6 @@ if __name__ == "__main__":
         print("SUCCESS: You are working in an isolated environment!")
         print("Safe to install reagents without affecting\nthe global system.")
         print("")
-        print("Reagent installation path:")
-        print("/path/to/lab_env/lib/python3.11/site-packages")
-        print("")
+        print("Reagent installation paths:")
+        for path in site.getsitepackages():
+            print(path)

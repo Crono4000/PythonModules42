@@ -2,9 +2,6 @@ import dotenv
 import os
 
 
-dotenv.load_dotenv()
-
-
 def check_gitignore() -> None:
     path: str = os.path.join(os.path.dirname(__file__), ".gitignore")
 
@@ -24,51 +21,71 @@ def check_gitignore() -> None:
         print("[WARNING] Could not read .gitignore")
 
 
-if __name__ == "__main__":
-    keys: list[str] = [
-        "MATRIX_MODE",
-        "DATABASE_URL",
-        "API_KEY",
-        "LOG_LEVEL",
-        "ZION_ENDPOINT"
-    ]
-    success_messages: list[str] = [
-        "Mode:",
-        "Database: Connected to local instance",
-        "API Access: Authenticated",
-        "Log Level: DEBUG",
-        "Remote Network: Online"
-    ]
-    use_value: list[bool] = [True, False, False, True, False]
-    default: list[str] = [
-        "development",
-        "http://localhost:5000"
-        "secret123",
-        "DEBUG",
-        "http://localhost:8000"
-    ]
+def load_configuration() -> dict[str, str | None]:
+    defaults: dict[str, str | None] = {
+        "MATRIX_MODE": "development",
+        "DATABASE_URL": None,
+        "API_KEY": None,
+        "LOG_LEVEL": "DEBUG",
+        "ZION_ENDPOINT": None
+    }
 
-    print("\nORACLE STATUS: Consulting the configuration...\n")
+    configuration: dict[str, str | None] = {}
 
-    for i in range(len(keys)):
-        key: str = keys[i]
-        if not os.getenv(key):
-            print(f"WARNING: {key} is missing")
-            print(i)
-            os.environ[key] = default[i]
-        if i == len(keys) - 1:
-            print("")
+    for key, default in defaults.items():
+        value = os.getenv(key)
 
-    print("Configuration loaded:")
-    for i in range(len(keys)):
-        key2: str = keys[i]
-        if not use_value[i]:
-            print(success_messages[i])
-        else:
-            print(success_messages[i], os.getenv(key))
+        if not value:
+            print(f"[WARNING] {key} is missing")
+            value = default
+
+        configuration[key] = value
+
+    return configuration
+
+
+def display_configuration(config: dict[str, str | None]) -> None:
+    print("\nConfiguration loaded:")
+    matrix_mode: str | None = config["MATRIX_MODE"]
+
+    print(f"Mode: {matrix_mode}")
+
+    if config["DATABASE_URL"]:
+        print("Database: Connected to local instance")
+    else:
+        print("Database: Not configured")
+
+    if config["API_KEY"]:
+        print("API Access: Authenticated")
+    else:
+        print("API Access: Missing key")
+
+    print(f"Log Level: {config['LOG_LEVEL']}")
+
+    if config["ZION_ENDPOINT"]:
+        print("Remote Network: Configured")
+    else:
+        print("Remote Network: Not configured")
+
+    if matrix_mode != "development" and matrix_mode != "production":
+        print("[WARNING] Unknown MATRIX_MODE")
+
+
+def main() -> None:
+    print("ORACLE STATUS: Consulting the configuration...\n")
+
+    dotenv.load_dotenv(override=False)
+
+    config = load_configuration()
+    display_configuration(config)
 
     print("\nConfiguration security check:")
     print("[OK] No hardcoded secrets detected")
     check_gitignore()
-    print("[OK] Production overrides available\n")
-    print("The Oracle sees all configurations.")
+    print("[OK] Production overrides available")
+
+    print("\nThe Oracle sees all configurations.")
+
+
+if __name__ == "__main__":
+    main()
