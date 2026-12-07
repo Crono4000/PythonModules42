@@ -14,7 +14,7 @@ if __name__ == "__main__":
 
     for name, description in dependencies.items():
         try:
-            module = importlib.import_module("pandas")
+            module = importlib.import_module(name)
             print(f"[OK] {name} ({version(name)}) - {description}")
         except Exception:
             print(f"[MISSING] {name}")
