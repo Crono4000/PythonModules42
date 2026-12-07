@@ -86,3 +86,5 @@ if __name__ == "__main__":
 
         for error in e.errors():
             print(error["ctx"]["error"])
+            # print(error)
+            # print(type(error["ctx"]["error"]))
