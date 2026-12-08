@@ -20,6 +20,9 @@ def check_gitignore() -> None:
     except OSError:
         print("[WARNING] Could not read .gitignore")
 
+    except Exception:
+        print("[WARNING] Unknown error")
+
 
 def load_configuration() -> dict[str, str | None]:
     defaults: dict[str, str | None] = {
@@ -30,6 +33,7 @@ def load_configuration() -> dict[str, str | None]:
         "ZION_ENDPOINT": None
     }
 
+    warned: bool = False
     configuration: dict[str, str | None] = {}
 
     for key, default in defaults.items():
@@ -38,14 +42,18 @@ def load_configuration() -> dict[str, str | None]:
         if not value:
             print(f"[WARNING] {key} is missing")
             value = default
+            warned = True
 
         configuration[key] = value
+
+    if warned:
+        print("")
 
     return configuration
 
 
 def display_configuration(config: dict[str, str | None]) -> None:
-    print("\nConfiguration loaded:")
+    print("Configuration loaded:")
     matrix_mode: str | None = config["MATRIX_MODE"]
 
     print(f"Mode: {matrix_mode}")
@@ -67,11 +75,15 @@ def display_configuration(config: dict[str, str | None]) -> None:
     else:
         print("Remote Network: Not configured")
 
-    if matrix_mode != "development" and matrix_mode != "production":
+    if config["MATRIX_MODE"] == "development":
+        print("Debug mode: Enabled")
+    elif config["MATRIX_MODE"] == "production":
+        print("Debug mode: Disabled")
+    else:
         print("[WARNING] Unknown MATRIX_MODE")
 
 
-def main() -> None:
+if __name__ == "__main__":
     print("ORACLE STATUS: Consulting the configuration...\n")
 
     dotenv.load_dotenv(override=False)
@@ -85,7 +97,3 @@ def main() -> None:
     print("[OK] Production overrides available")
 
     print("\nThe Oracle sees all configurations.")
-
-
-if __name__ == "__main__":
-    main()
