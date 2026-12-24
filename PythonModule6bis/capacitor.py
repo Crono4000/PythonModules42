@@ -1,11 +1,13 @@
 from ex3 import TransformCreatureFactory
+from ex3.morphagon import Morphagon
+from ex3.shiftling import Shiftling
 
 
 if __name__ == "__main__":
-    factory = TransformCreatureFactory()
+    factory: TransformCreatureFactory = TransformCreatureFactory()
 
-    base = factory.create_base()
-    evolved = factory.create_evolved()
+    base: Shiftling = factory.create_base()
+    evolved: Morphagon = factory.create_evolved()
 
     print("Testing Creature with transform capability")
 

@@ -12,7 +12,7 @@ def battle(opponents: list[tuple[CreatureFactory, BattleStrategy]]) -> None:
             for j in range(i + 1, len(opponents)):
                 factory1: CreatureFactory = opponents[i][0]
                 strategy1: BattleStrategy = opponents[i][1]
-                factory2: CreatureFactory = opponents[i][0]
+                factory2: CreatureFactory = opponents[j][0]
                 strategy2: BattleStrategy = opponents[j][1]
 
                 creature1: Creature = factory1.create_base()

@@ -23,11 +23,11 @@ class DataProcessor(ABC):
 
 class NumericProcessor(DataProcessor):
     def validate(self, data: Any) -> bool:
-        if isinstance(data, int | float):
+        if type(data) in [int, float]:
             return True
-        elif isinstance(data, list):
+        elif type(data) is list:
             for item in data:
-                if not isinstance(item, int | float):
+                if type(item) not in [int, float]:
                     return False
             return True
         return False
@@ -44,11 +44,11 @@ class NumericProcessor(DataProcessor):
 
 class TextProcessor(DataProcessor):
     def validate(self, data: Any) -> bool:
-        if isinstance(data, str):
+        if type(data) is str:
             return True
-        elif isinstance(data, list):
+        elif type(data) is list:
             for item in data:
-                if not isinstance(item, str):
+                if type(item) is not str:
                     return False
             return True
         return False
@@ -65,7 +65,7 @@ class TextProcessor(DataProcessor):
 
 class LogProcessor(DataProcessor):
     def _validate_logs(self, data: Any) -> bool:
-        if not isinstance(data, dict):
+        if type(data) is not dict:
             return False
 
         if "log_level" not in data:
@@ -75,9 +75,9 @@ class LogProcessor(DataProcessor):
             return False
 
         for key, value in data.items():
-            if not isinstance(key, str):
+            if type(key) is not str:
                 return False
-            if not isinstance(value, str):
+            if type(value) is not str:
                 return False
 
         return True
@@ -85,7 +85,7 @@ class LogProcessor(DataProcessor):
     def validate(self, data: Any) -> bool:
         if self._validate_logs(data):
             return True
-        elif isinstance(data, list):
+        elif type(data) is list:
             for item in data:
                 if not self._validate_logs(item):
                     return False
