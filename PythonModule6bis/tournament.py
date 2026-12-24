@@ -1,6 +1,5 @@
 from ex3 import CreatureFactory, FlameFactory, TransformCreatureFactory
 from ex4 import BattleStrategy, AggressiveStrategy, NormalStrategy
-from ex3.creature import Creature
 
 
 def battle(opponents: list[tuple[CreatureFactory, BattleStrategy]]) -> None:
@@ -15,8 +14,8 @@ def battle(opponents: list[tuple[CreatureFactory, BattleStrategy]]) -> None:
                 factory2: CreatureFactory = opponents[j][0]
                 strategy2: BattleStrategy = opponents[j][1]
 
-                creature1: Creature = factory1.create_base()
-                creature2: Creature = factory2.create_base()
+                creature1 = factory1.create_base()
+                creature2 = factory2.create_base()
 
                 print("* Battle *")
                 print(creature1.describe())
